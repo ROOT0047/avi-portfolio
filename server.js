@@ -72,12 +72,10 @@ app.use((req, res, next) => {
 // 301 canonical redirects to eliminate duplicate URLs
 app.get('/index.html', (_req, res) => res.redirect(301, '/'));
 app.get('/projects', (_req, res) => res.redirect(301, '/projects.html'));
-app.get('/tools', (_req, res) => res.redirect(301, '/tools.html'));
 
 // Canonical indexable pages
 app.get('/', sendHtmlWithDynamicOrigin('index.html'));
 app.get('/projects.html', sendHtmlWithDynamicOrigin('projects.html'));
-app.get('/tools.html', sendHtmlWithDynamicOrigin('tools.html'));
 
 // Crawler discovery files with active origin
 app.get('/sitemap.xml', sendDynamicTextFile('sitemap.xml', 'application/xml; charset=utf-8'));
@@ -100,7 +98,7 @@ app.use(
 app.use((_req, res) => {
   res.set('X-Robots-Tag', 'noindex, nofollow');
   res.status(404).type('html').send(
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found – Anup Kumar BK</title><link rel="stylesheet" href="/assets/portfolio.css"></head><body><div class="wrap"><main><section class="head"><p class="eyebrow">404</p><h1>Page not found</h1><p>The page you requested does not exist.</p><div class="cta"><a class="key primary" href="/">Back to home</a><a class="key" href="/projects.html">Projects</a><a class="key" href="/tools.html">Live tools</a></div></section></main></div></body></html>'
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found – Anup Kumar BK</title><link rel="stylesheet" href="/assets/portfolio.css"></head><body><div class="wrap"><main><section class="head"><p class="eyebrow">404</p><h1>Page not found</h1><p>The page you requested does not exist.</p><div class="cta"><a class="key primary" href="/">Back to home</a><a class="key" href="/projects.html">Projects</a></div></section></main></div></body></html>'
   );
 });
 
