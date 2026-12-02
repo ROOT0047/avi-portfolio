@@ -28,19 +28,44 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+  <header class="top" id="siteHeader">
     <a class="brand" href="index.html" aria-label="Avi, home">
       <span class="tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M7.5 14h9"/></svg></span>
       <span>Avi</span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-      <button class="key small" id="themeBtn" type="button" aria-label="Switch between light and dark theme">
+      <a class="link" href="index.html">Home</a>
+      <a class="link" href="index.html#services">Services</a>
+      <a class="link" href="index.html#experience">Experience</a>
+      <a class="link" href="projects.html">Projects</a>
+      <a class="link" href="tools.html" aria-current="page">Live tools</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="key small primary nav-cta" href="index.html#contact">Contact</a>
+      <button class="key small nav-icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
       </button>
-    </nav>
+      <button class="key small nav-icon-btn nav-menu" id="navMenu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navPanel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </header>
+  <div class="nav-panel" id="navPanel" aria-label="Mobile navigation">
+    <div class="nav-panel-head">
+      <span class="brand"><span class="tile" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M7.5 14h9"/></svg></span><span>Avi</span></span>
+      <button class="nav-close" id="navClose" type="button" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="index.html#skills">Skills</a>
+    <a class="nav-link" href="index.html#services">Services</a>
+    <a class="nav-link" href="index.html#experience">Experience</a>
+    <a class="nav-link" href="projects.html">Projects</a>
+    <a class="nav-link" href="tools.html" aria-current="page">Live tools</a>
+    <div class="nav-panel-cta">
+      <a class="key small primary" href="index.html#contact">Contact</a>
+    </div>
+  </div>
+  <div class="nav-overlay" id="navOverlay"></div>
 
   <main>
     <section aria-labelledby="tools-title">

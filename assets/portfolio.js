@@ -74,17 +74,43 @@
     animate();
   })();
 
+  /* Sticky header elevation + active section highlight */
+  (function(){
+    var hdr=$('#siteHeader');
+    if(hdr){
+      var onScroll=function(){hdr.classList.toggle('scrolled',window.scrollY>12)};
+      window.addEventListener('scroll',onScroll,{passive:true});
+      onScroll();
+    }
+    var links=$$('.nav a.link[href^="#"], .nav-panel a.nav-link[href^="#"]');
+    var sections=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}).filter(Boolean);
+    if(sections.length&&'IntersectionObserver' in window){
+      var setActive=function(id){
+        links.forEach(function(a){
+          a.classList.toggle('is-active',a.getAttribute('href')==='#'+id);
+        });
+      };
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting)setActive(entry.target.id);
+        });
+      },{rootMargin:'-30% 0px -55% 0px'});
+      sections.forEach(function(sec){io.observe(sec)});
+    }
+  })();
+
   /* Mobile nav menu */
-(function(){
-  var btn=$('#navMenu'),panel=$('#navPanel'),close=$('#navClose'),overlay=$('#navOverlay');
-  if(!btn)return;
-  function open(){panel.classList.add('open');overlay.classList.add('open');btn.setAttribute('aria-expanded','true');}
-  function closeMenu(){panel.classList.remove('open');overlay.classList.remove('open');btn.setAttribute('aria-expanded','false');}
-  btn.addEventListener('click',open);
-  close.addEventListener('click',closeMenu);
-  overlay.addEventListener('click',closeMenu);
-  $$('#navPanel .nav-link').forEach(function(a){a.addEventListener('click',closeMenu);});
-})();
+  (function(){
+    var btn=$('#navMenu'),panel=$('#navPanel'),close=$('#navClose'),overlay=$('#navOverlay');
+    if(!btn||!panel||!close||!overlay)return;
+    function open(){panel.classList.add('open');overlay.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    function closeMenu(){panel.classList.remove('open');overlay.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    btn.addEventListener('click',open);
+    close.addEventListener('click',closeMenu);
+    overlay.addEventListener('click',closeMenu);
+    $$('#navPanel .nav-link, #navPanel .nav-panel-cta a').forEach(function(a){a.addEventListener('click',closeMenu);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))closeMenu();});
+  })();
 
 /* Hero tilt */
   var stage=$('#stage'),stack=$('#stack');

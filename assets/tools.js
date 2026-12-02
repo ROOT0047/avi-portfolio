@@ -12,6 +12,24 @@
     try{localStorage.setItem('avi-theme',next)}catch(e){}
   });
 
+  var hdr=$('#siteHeader');
+  if(hdr){
+    var onScroll=function(){hdr.classList.toggle('scrolled',window.scrollY>12)};
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
+  (function(){
+    var btn=$('#navMenu'),panel=$('#navPanel'),close=$('#navClose'),overlay=$('#navOverlay');
+    if(!btn||!panel||!close||!overlay)return;
+    function open(){panel.classList.add('open');overlay.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    function closeMenu(){panel.classList.remove('open');overlay.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    btn.addEventListener('click',open);
+    close.addEventListener('click',closeMenu);
+    overlay.addEventListener('click',closeMenu);
+    $$('#navPanel .nav-link, #navPanel .nav-panel-cta a').forEach(function(a){a.addEventListener('click',closeMenu);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))closeMenu();});
+  })();
+
   var toast=$('#toast'),tt;
   function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1800)}
   function selectNode(el){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
