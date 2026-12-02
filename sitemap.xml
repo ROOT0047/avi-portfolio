@@ -1,22 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://anupbk.com.np/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://anupbk.com.np/assets/og-home.png</image:loc>
+      <image:title>Anup Kumar BK (Avi) – IT Engineer and Web Developer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://anupbk.com.np/assets/pro-img.png</image:loc>
+      <image:title>Portrait of Anup Kumar BK (Avi)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://anupbk.com.np/projects.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://anupbk.com.np/assets/og-projects.png</image:loc>
+      <image:title>Web and IT Projects by Anup Kumar BK (Avi)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://anupbk.com.np/tools.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://anupbk.com.np/assets/og-tools.png</image:loc>
+      <image:title>12 Free Online IT Tools by Anup Kumar BK (Avi)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://anupbk.com.np/llms.txt</loc>

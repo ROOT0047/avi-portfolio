@@ -40,7 +40,21 @@ function sendHtmlWithDynamicOrigin(fileName) {
           return `${linkPrefix}${origin}${linkSuffix}`;
         }
       );
+      res.set('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1');
       res.type('html').send(updated);
+    });
+  };
+}
+
+function sendDynamicTextFile(fileName, contentType) {
+  const filePath = path.join(__dirname, fileName);
+  return (req, res, next) => {
+    fs.readFile(filePath, 'utf8', (err, body) => {
+      if (err) return next(err);
+      const origin = resolveOrigin(req);
+      const updated = body.replaceAll(CANONICAL_ORIGIN, origin);
+      res.set('Content-Type', contentType);
+      res.send(updated);
     });
   };
 }
@@ -49,21 +63,46 @@ function sendHtmlWithDynamicOrigin(fileName) {
 app.use((req, res, next) => {
   const blocked = ['/server.js', '/package.json', '/package-lock.json'];
   if (blocked.includes(req.path)) {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
     return res.status(404).send('Not found');
   }
   next();
 });
 
-app.get(['/', '/index.html'], sendHtmlWithDynamicOrigin('index.html'));
-app.get(['/projects', '/projects.html'], sendHtmlWithDynamicOrigin('projects.html'));
-app.get(['/tools', '/tools.html'], sendHtmlWithDynamicOrigin('tools.html'));
+// 301 canonical redirects to eliminate duplicate URLs
+app.get('/index.html', (_req, res) => res.redirect(301, '/'));
+app.get('/projects', (_req, res) => res.redirect(301, '/projects.html'));
+app.get('/tools', (_req, res) => res.redirect(301, '/tools.html'));
+
+// Canonical indexable pages
+app.get('/', sendHtmlWithDynamicOrigin('index.html'));
+app.get('/projects.html', sendHtmlWithDynamicOrigin('projects.html'));
+app.get('/tools.html', sendHtmlWithDynamicOrigin('tools.html'));
+
+// Crawler discovery files with active origin
+app.get('/sitemap.xml', sendDynamicTextFile('sitemap.xml', 'application/xml; charset=utf-8'));
+app.get('/robots.txt', sendDynamicTextFile('robots.txt', 'text/plain; charset=utf-8'));
+
+// Search Console verification file: keep exact content, prevent search indexing
+app.get('/google8d6e241e9c47b083.html', (_req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, 'google8d6e241e9c47b083.html'));
+});
 
 app.use(
   express.static(__dirname, {
     dotfiles: 'ignore',
-    extensions: ['html'],
+    maxAge: '1h',
   })
 );
+
+// Explicit HTTP 404 handler (avoids soft-404 indexing)
+app.use((_req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.status(404).type('html').send(
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found – Anup Kumar BK</title><link rel="stylesheet" href="/assets/portfolio.css"></head><body><div class="wrap"><main><section class="head"><p class="eyebrow">404</p><h1>Page not found</h1><p>The page you requested does not exist.</p><div class="cta"><a class="key primary" href="/">Back to home</a><a class="key" href="/projects.html">Projects</a><a class="key" href="/tools.html">Live tools</a></div></section></main></div></body></html>'
+  );
+});
 
 app.listen(PORT, HOST, () => {
   console.log(`Static portfolio server listening on http://${HOST}:${PORT}`);
