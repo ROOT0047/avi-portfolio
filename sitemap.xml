@@ -26,6 +26,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://anupbk.com.np/cv-maker.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://anupbk.com.np/assets/og-cv-maker.png</image:loc>
+      <image:title>CV Maker – Free ATS-Friendly Resume Builder by Anup Kumar BK</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://anupbk.com.np/llms.txt</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>

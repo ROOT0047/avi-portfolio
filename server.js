@@ -69,13 +69,26 @@ app.use((req, res, next) => {
   next();
 });
 
+// Subdomain routing: if request is sent to cv.anupbk.com.np, serve CV Maker page at root
+app.use((req, res, next) => {
+  const host = (req.get('host') || '').toLowerCase();
+  if (host.startsWith('cv.')) {
+    if (req.path === '/' || req.path === '/index.html') {
+      return sendHtmlWithDynamicOrigin('cv-maker.html')(req, res, next);
+    }
+  }
+  next();
+});
+
 // 301 canonical redirects to eliminate duplicate URLs
 app.get('/index.html', (_req, res) => res.redirect(301, '/'));
 app.get('/projects', (_req, res) => res.redirect(301, '/projects.html'));
+app.get('/cv-maker', (_req, res) => res.redirect(301, '/cv-maker.html'));
 
 // Canonical indexable pages
 app.get('/', sendHtmlWithDynamicOrigin('index.html'));
 app.get('/projects.html', sendHtmlWithDynamicOrigin('projects.html'));
+app.get('/cv-maker.html', sendHtmlWithDynamicOrigin('cv-maker.html'));
 
 // Crawler discovery files with active origin
 app.get('/sitemap.xml', sendDynamicTextFile('sitemap.xml', 'application/xml; charset=utf-8'));
