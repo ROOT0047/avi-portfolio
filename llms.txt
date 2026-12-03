@@ -10,7 +10,7 @@ The canonical portfolio is https://anupbk.com.np/.
 - [Services](https://anupbk.com.np/#services): Web development, WordPress websites, SEO with AI assistance, AI chatbots, and IT support.
 - [Skills](https://anupbk.com.np/#skills): Web design, WordPress, SEO, AI integration, AI chatbots, MongoDB, network troubleshooting, technical support, operating system installation, systems maintenance, and user support.
 - [Experience](https://anupbk.com.np/#experience): IT Technician at CW ENERJİ in Türkiye; previous IT Engineer experience at Neton IT Solution and IT Technician experience at National Computers.
-- [Projects](https://anupbk.com.np/projects.html): Selected web development and IT projects.
+- [Projects](https://anupbk.com.np/projects.html): Selected web development and IT projects, including the portfolio and online CV Maker (https://cv.anupbk.com.np).
 - [Contact](https://anupbk.com.np/#contact): Email, WhatsApp, website, and LinkedIn details.
 
 ## Profile
