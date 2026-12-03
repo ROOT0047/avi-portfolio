@@ -14,7 +14,7 @@
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-friendly site summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/a-icon.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/portfolio-img.png">
+<link rel="apple-touch-icon" href="/assets/portfolio-img.png">
 <!-- Open Graph -->
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
@@ -41,11 +41,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-<link rel="preload" as="image" type="image/webp" imagesrcset="assets/pro-img-330.webp 330w, assets/pro-img-660.webp 660w, assets/pro-img.webp 1137w" imagesizes="(max-width: 860px) 100vw, 330px" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/pro-img-330.webp 330w, /assets/pro-img-660.webp 660w, /assets/pro-img.webp 1137w" imagesizes="(max-width: 860px) 100vw, 330px" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="assets/portfolio.css?v=20261203-3">
+<link rel="stylesheet" href="/assets/portfolio.css?v=20261203-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -126,19 +126,20 @@
 
 <div class="wrap">
   <header class="top" id="siteHeader">
-    <a class="brand" href="#top" aria-label="Avi, back to top">
+    <a class="brand" href="/" aria-label="Avi, home">
       <span class="tile" aria-hidden="true">A</span>
       <span>Avi</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a class="link" href="#skills">Skills</a>
-      <a class="link" href="#services">Services</a>
-      <a class="link" href="#experience">Experience</a>
-      <a class="link" href="projects.html">Projects</a>
+      <a class="link" href="/" aria-current="page">Home</a>
+      <a class="link" href="/about/">About</a>
+      <a class="link" href="/skills/">Skills</a>
+      <a class="link" href="/services/">Services</a>
+      <a class="link" href="/projects/">Projects</a>
     </nav>
     <div class="nav-actions">
       <a class="key small nav-cta nav-cta-desktop" href="https://cv.anupbk.com.np" target="_blank" rel="noopener">CV Maker <span aria-hidden="true">↗</span></a>
-      <a class="key small primary nav-cta" href="#contact">Contact</a>
+      <a class="key small primary nav-cta" href="/contact/">Contact</a>
       <button class="key small nav-icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
       </button>
@@ -152,14 +153,14 @@
       <span class="brand"><span class="tile" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 12 4l8 16"/><path d="M7.5 14h9"/></svg></span><span>Avi</span></span>
       <button class="nav-close" id="navClose" type="button" aria-label="Close navigation menu">&times;</button>
     </div>
-    <a class="nav-link" href="#skills">Skills</a>
-    <a class="nav-link" href="#services">Services</a>
-    <a class="nav-link" href="#experience">Experience</a>
-    <a class="nav-link" href="projects.html">Projects</a>
-    <a class="nav-link" href="#faq">FAQ</a>
+    <a class="nav-link" href="/" aria-current="page">Home</a>
+    <a class="nav-link" href="/about/">About</a>
+    <a class="nav-link" href="/skills/">Skills</a>
+    <a class="nav-link" href="/services/">Services</a>
+    <a class="nav-link" href="/projects/">Projects</a>
     <div class="nav-panel-cta">
       <a class="key small" href="https://cv.anupbk.com.np" target="_blank" rel="noopener">CV Maker <span aria-hidden="true">↗</span></a>
-      <a class="key small primary" href="#contact">Contact</a>
+      <a class="key small primary" href="/contact/">Contact</a>
     </div>
   </div>
   <div class="nav-overlay" id="navOverlay"></div>
@@ -172,8 +173,8 @@
       <h2>IT Engineer | Web Developer | SEO & AI Integration</h2>
       <p class="lede">I solve technical problems and build digital solutions that help people and businesses work smarter. From IT troubleshooting and system configuration to <b>SEO-friendly WordPress</b> websites and <b>AI chatbot</b> integration, I combine practical IT knowledge with modern web technologies to create reliable, accessible, and user-focused experiences. Explore my skills, services, projects, and experience.</p>
       <div class="cta">
-        <a class="key primary" href="#services"><b>SERVICES</b></a>
-        <a class="key" href="#contact">Get in touch</a>
+        <a class="key primary" href="/services/"><b>SERVICES</b></a>
+        <a class="key" href="/contact/">Get in touch</a>
       </div>
     </div>
     <div class="stage" id="stage">
@@ -182,8 +183,8 @@
         <div class="plate p2"></div>
         <canvas class="grid-bg" id="gridBg"></canvas>
         <div class="photo"><picture>
-          <source srcset="assets/pro-img-330.webp 330w, assets/pro-img-660.webp 660w, assets/pro-img.webp 1137w" sizes="(max-width: 860px) 100vw, 330px" type="image/webp">
-          <img src="assets/pro-img.png" alt="Anup Kumar BK (Avi), IT Engineer and Web Developer" width="330" height="412" fetchpriority="high" decoding="sync">
+          <source srcset="/assets/pro-img-330.webp 330w, /assets/pro-img-660.webp 660w, /assets/pro-img.webp 1137w" sizes="(max-width: 860px) 100vw, 330px" type="image/webp">
+          <img src="/assets/pro-img.png" alt="Anup Kumar BK (Avi), IT Engineer and Web Developer" width="330" height="412" fetchpriority="high" decoding="sync">
         </picture></div>
         <span class="chip c1"><i></i>Systems</span>
         <span class="chip c2"><i></i>Web &amp; SEO</span>
@@ -306,13 +307,13 @@
       <details class="faq-item">
         <summary>What projects can I explore?</summary>
         <p>You can explore my personal portfolio and my online CV Maker tool (<a href="https://cv.anupbk.com.np" target="_blank" rel="noopener" class="faq-more">cv.anupbk.com.np</a>), built to design clean resumes with ease.</p>
-        <a class="faq-more" href="projects.html">View projects</a>
+        <a class="faq-more" href="/projects/">View projects</a>
         <a class="faq-more" href="https://cv.anupbk.com.np" target="_blank" rel="noopener">Launch CV Maker ↗</a>
       </details>
       <details class="faq-item">
         <summary>How can I contact Avi?</summary>
         <p>Use the contact section to email or WhatsApp, visit the website, or open the LinkedIn profile.</p>
-        <a class="faq-more" href="#contact">Go to contact details</a>
+        <a class="faq-more" href="/contact/">Go to contact details</a>
       </details>
     </div>
   </section>
@@ -367,6 +368,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/portfolio.js?v=20261203" defer></script>
+<script src="/assets/portfolio.js?v=20261203-2" defer></script>
 </body>
 </html>

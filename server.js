@@ -84,14 +84,24 @@ app.use((req, res, next) => {
 
 // 301 canonical redirects to eliminate duplicate or legacy URLs
 app.get('/index.html', (_req, res) => res.redirect(301, '/'));
-app.get('/projects', (_req, res) => res.redirect(301, '/projects.html'));
+app.get('/projects.html', (_req, res) => res.redirect(301, '/projects/'));
+app.get(['/about', '/skills', '/projects', '/services', '/contact'], (req, res, next) => {
+  if (!req.path.endsWith('/')) {
+    return res.redirect(301, `${req.path}/`);
+  }
+  next();
+});
 app.get(['/cv-maker', '/cv-maker.html', '/cv-creator', '/cv-creator/'], (_req, res) => {
   res.redirect(301, 'https://cv.anupbk.com.np/');
 });
 
 // Canonical indexable pages
 app.get('/', sendHtmlWithDynamicOrigin('index.html'));
-app.get('/projects.html', sendHtmlWithDynamicOrigin('projects.html'));
+app.get('/about/', sendHtmlWithDynamicOrigin('about/index.html'));
+app.get('/skills/', sendHtmlWithDynamicOrigin('skills/index.html'));
+app.get('/projects/', sendHtmlWithDynamicOrigin('projects/index.html'));
+app.get('/services/', sendHtmlWithDynamicOrigin('services/index.html'));
+app.get('/contact/', sendHtmlWithDynamicOrigin('contact/index.html'));
 
 // Crawler discovery files with active origin
 app.get('/sitemap.xml', sendDynamicTextFile('sitemap.xml', 'application/xml; charset=utf-8'));
@@ -109,10 +119,10 @@ app.use(
     dotfiles: 'ignore',
     etag: true,
     setHeaders(res, filePath, _stat) {
-      if (/\.(webp|png|jpe?g|svg|woff2?)$/i.test(filePath)) {
+      if (/\.(webp|png|jpe?g|svg|woff2?|otf)$/i.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=604800');
       } else {
-        res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       }
     },
   })
