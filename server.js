@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -13,6 +14,7 @@ const CANONICAL_ORIGIN = 'https://anupbk.com.np';
 
 app.disable('x-powered-by');
 app.set('trust proxy', true);
+app.use(compression());
 
 function resolveOrigin(req) {
   if (process.env.APP_URL) {

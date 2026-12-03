@@ -38,6 +38,7 @@
 <meta name="twitter:image:alt" content="Anup Kumar BK (Avi) — IT Engineer and Web Developer social preview card">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/portfolio.css">
 <script type="application/ld+json">
@@ -165,7 +166,10 @@
         <div class="plate p1"></div>
         <div class="plate p2"></div>
         <canvas class="grid-bg" id="gridBg"></canvas>
-        <div class="photo"><img src="assets/pro-img.png" alt="Anup Kumar BK (Avi), IT Engineer and Web Developer" width="330" height="412" decoding="async"></div>
+        <div class="photo"><picture>
+          <source srcset="assets/pro-img-330.webp 330w, assets/pro-img-660.webp 660w, assets/pro-img.webp 1137w" sizes="(max-width: 860px) 100vw, 330px" type="image/webp">
+          <img src="assets/pro-img.png" alt="Anup Kumar BK (Avi), IT Engineer and Web Developer" width="330" height="412" fetchpriority="high" decoding="sync">
+        </picture></div>
         <span class="chip c1"><i></i>Systems</span>
         <span class="chip c2"><i></i>Web &amp; SEO</span>
         <span class="chip c3"><i></i>AI chatbots</span>
