@@ -61,9 +61,20 @@ function sendDynamicTextFile(fileName, contentType) {
   };
 }
 
-// Prevent direct access to server/config files
+// Security & technical hygiene headers (iframe-safe for preview)
 app.use((req, res, next) => {
-  const blocked = ['/server.js', '/package.json', '/package-lock.json'];
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
+    res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+  next();
+});
+
+// Prevent direct access to server/config/repo files
+app.use((req, res, next) => {
+  const blocked = ['/server.js', '/package.json', '/package-lock.json', '/bun.lock', '/README.md', '/CNAME'];
   if (blocked.includes(req.path)) {
     res.set('X-Robots-Tag', 'noindex, nofollow');
     return res.status(404).send('Not found');
@@ -71,26 +82,16 @@ app.use((req, res, next) => {
   next();
 });
 
-// Subdomain routing: if request is sent to cv.anupbk.com.np, serve CV Maker page at root
-app.use((req, res, next) => {
-  const host = (req.get('host') || '').toLowerCase();
-  if (host.startsWith('cv.')) {
-    if (req.path === '/' || req.path === '/index.html') {
-      return sendHtmlWithDynamicOrigin('cv-maker.html')(req, res, next);
-    }
-  }
-  next();
-});
-
-// 301 canonical redirects to eliminate duplicate URLs
+// 301 canonical redirects to eliminate duplicate or legacy URLs
 app.get('/index.html', (_req, res) => res.redirect(301, '/'));
 app.get('/projects', (_req, res) => res.redirect(301, '/projects.html'));
-app.get('/cv-maker', (_req, res) => res.redirect(301, '/cv-maker.html'));
+app.get(['/cv-maker', '/cv-maker.html', '/cv-creator', '/cv-creator/'], (_req, res) => {
+  res.redirect(301, 'https://cv.anupbk.com.np/');
+});
 
 // Canonical indexable pages
 app.get('/', sendHtmlWithDynamicOrigin('index.html'));
 app.get('/projects.html', sendHtmlWithDynamicOrigin('projects.html'));
-app.get('/cv-maker.html', sendHtmlWithDynamicOrigin('cv-maker.html'));
 
 // Crawler discovery files with active origin
 app.get('/sitemap.xml', sendDynamicTextFile('sitemap.xml', 'application/xml; charset=utf-8'));
@@ -103,9 +104,25 @@ app.get('/google8d6e241e9c47b083.html', (_req, res) => {
 });
 
 app.use(
+  '/assets',
+  express.static(path.join(__dirname, 'assets'), {
+    dotfiles: 'ignore',
+    etag: true,
+    setHeaders(res, filePath, _stat) {
+      if (/\.(webp|png|jpe?g|svg|woff2?)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=604800');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+      }
+    },
+  })
+);
+
+app.use(
   express.static(__dirname, {
     dotfiles: 'ignore',
     maxAge: '1h',
+    etag: true,
   })
 );
 
