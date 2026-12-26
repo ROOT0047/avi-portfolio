@@ -103,6 +103,8 @@
       if(typeof THREE!=='undefined'){initGrid();return;}
       var s=document.createElement('script');
       s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      s.integrity='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+      s.crossOrigin='anonymous';
       s.async=true;
       s.onload=initGrid;
       document.head.appendChild(s);
@@ -166,5 +168,107 @@
     });
     stage.addEventListener('pointerleave',function(){stack.style.removeProperty('--ry');stack.style.removeProperty('--rx')});
   }
+
+  /* Contact form (WhatsApp + Email + Copy) */
+  (function(){
+    var form=$('#contactForm');
+    if(!form)return;
+    var nameEl=$('#cfName'),emailEl=$('#cfEmail'),msgEl=$('#cfMessage');
+    var nameErr=$('#cfNameErr'),msgErr=$('#cfMsgErr'),countEl=$('#cfCount');
+    var waBtn=$('#cfWhatsApp'),mailBtn=$('#cfEmailBtn'),copyBtn=$('#cfCopyBtn');
+    var chips=$$('.cf-chip',form);
+    var topic='Web development';
+    var WA_NUMBER='9779811533447';
+    var EMAIL_TO='anupbk.official@outlook.com';
+    var MAX_LEN=1000;
+
+    function buildMessage(){
+      var name=(nameEl.value||'').trim();
+      var email=(emailEl.value||'').trim();
+      var msg=(msgEl.value||'').trim().slice(0,MAX_LEN);
+      var lines=['Hi Anup,',''];
+      if(name)lines.push('Name: '+name);
+      if(email)lines.push('Reply email: '+email);
+      if(topic)lines.push('Topic: '+topic);
+      if(msg){lines.push('');lines.push(msg);}
+      return lines.join('\n');
+    }
+
+    function updateLinks(){
+      var rawLen=(msgEl.value||'').length;
+      if(countEl)countEl.textContent=rawLen+' / '+MAX_LEN;
+      var text=buildMessage();
+      var name=(nameEl.value||'').trim();
+      var subject=(topic?topic+' inquiry':'Portfolio inquiry')+(name?' – '+name:'');
+      if(waBtn)waBtn.setAttribute('href','https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text));
+      if(mailBtn)mailBtn.setAttribute('href','mailto:'+EMAIL_TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text));
+    }
+
+    function clearError(el,errEl){
+      if(el)el.removeAttribute('aria-invalid');
+      if(errEl)errEl.textContent='';
+    }
+
+    function validate(){
+      var name=(nameEl.value||'').trim();
+      var msg=(msgEl.value||'').trim();
+      var first=null;
+      clearError(nameEl,nameErr);
+      clearError(msgEl,msgErr);
+      if(!name){
+        nameEl.setAttribute('aria-invalid','true');
+        if(nameErr)nameErr.textContent='Please enter your name.';
+        first=first||nameEl;
+      }
+      if(!msg){
+        msgEl.setAttribute('aria-invalid','true');
+        if(msgErr)msgErr.textContent='Please enter a short message.';
+        first=first||msgEl;
+      }
+      if(first){first.focus();return false;}
+      updateLinks();
+      return true;
+    }
+
+    chips.forEach(function(chip){
+      chip.addEventListener('click',function(){
+        topic=chip.getAttribute('data-topic')||chip.textContent.trim();
+        chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false');});
+        updateLinks();
+      });
+    });
+
+    nameEl.addEventListener('input',function(){if((nameEl.value||'').trim())clearError(nameEl,nameErr);updateLinks();});
+    emailEl.addEventListener('input',updateLinks);
+    msgEl.addEventListener('input',function(){if((msgEl.value||'').trim())clearError(msgEl,msgErr);updateLinks();});
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(validate()&&waBtn)waBtn.click();
+    });
+
+    if(waBtn){
+      waBtn.addEventListener('click',function(e){
+        if(!validate()){e.preventDefault();}
+      });
+    }
+    if(mailBtn){
+      mailBtn.addEventListener('click',function(e){
+        if(!validate()){e.preventDefault();}
+      });
+    }
+    if(copyBtn){
+      copyBtn.addEventListener('click',function(){
+        if(!validate())return;
+        var text=buildMessage();
+        var p=null;
+        try{p=navigator.clipboard&&navigator.clipboard.writeText(text)}catch(e){}
+        if(p&&p.then){p.then(function(){say('Message copied')},function(){say('Unable to copy. Please select and copy.')})}
+        else{say('Unable to copy. Please select and copy.')}
+      });
+    }
+
+    updateLinks();
+  })();
 
 })();

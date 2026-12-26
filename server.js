@@ -16,16 +16,36 @@ app.disable('x-powered-by');
 app.set('trust proxy', true);
 app.use(compression());
 
+function isTrustedHost(host) {
+  const hostname = host.replace(/:\d+$/, '').toLowerCase();
+  return (
+    hostname === 'anupbk.com.np' ||
+    hostname === 'www.anupbk.com.np' ||
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname.endsWith('.run.app')
+  );
+}
+
 function resolveOrigin(req) {
   if (process.env.APP_URL) {
-    return process.env.APP_URL.replace(/\/+$/, '');
+    try {
+      const parsed = new URL(process.env.APP_URL);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch (_err) {
+      // Fall back to request/canonical origin if APP_URL is malformed
+    }
   }
   const forwardedProto = (req.headers['x-forwarded-proto'] || '').toString().split(',')[0].trim().toLowerCase();
   const proto = forwardedProto === 'http' || forwardedProto === 'https'
     ? forwardedProto
     : (req.protocol === 'http' ? 'http' : 'https');
   const host = (req.get('host') || '').trim();
-  if (!host || !/^[a-zA-Z0-9.-]+(:\d+)?$/.test(host)) return CANONICAL_ORIGIN;
+  if (!host || !/^[a-zA-Z0-9.-]+(:\d+)?$/.test(host) || !isTrustedHost(host)) {
+    return CANONICAL_ORIGIN;
+  }
   return `${proto}://${host}`;
 }
 
@@ -72,10 +92,23 @@ app.use((req, res, next) => {
   next();
 });
 
-// Prevent direct access to server/config/repo files
+// Reject malformed, encoded-traversal, or hidden-file paths early
 app.use((req, res, next) => {
+  let decodedPath = req.path;
+  try {
+    decodedPath = decodeURIComponent(req.path);
+  } catch (_err) {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    return res.status(400).send('Bad request');
+  }
+  const normalized = path.posix.normalize(decodedPath);
   const blocked = ['/server.js', '/package.json', '/package-lock.json', '/bun.lock', '/README.md', '/CNAME'];
-  if (blocked.includes(req.path)) {
+  if (
+    decodedPath.includes('\0') ||
+    decodedPath.includes('..') ||
+    normalized.split('/').some((seg) => seg.startsWith('.') && seg !== '') ||
+    blocked.includes(normalized)
+  ) {
     res.set('X-Robots-Tag', 'noindex, nofollow');
     return res.status(404).send('Not found');
   }
@@ -113,6 +146,18 @@ app.get('/google8d6e241e9c47b083.html', (_req, res) => {
   res.sendFile(path.join(__dirname, 'google8d6e241e9c47b083.html'));
 });
 
+// Explicit public discovery & icon files (never serve the project root directory)
+app.get('/llms.txt', (_req, res) => {
+  res.set('Content-Type', 'text/markdown; charset=utf-8');
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.sendFile(path.join(__dirname, 'llms.txt'));
+});
+app.get('/favicon.svg', (_req, res) => {
+  res.set('Content-Type', 'image/svg+xml');
+  res.set('Cache-Control', 'public, max-age=604800');
+  res.sendFile(path.join(__dirname, 'favicon.svg'));
+});
+
 app.use(
   '/assets',
   express.static(path.join(__dirname, 'assets'), {
@@ -128,19 +173,11 @@ app.use(
   })
 );
 
-app.use(
-  express.static(__dirname, {
-    dotfiles: 'ignore',
-    maxAge: '1h',
-    etag: true,
-  })
-);
-
 // Explicit HTTP 404 handler (avoids soft-404 indexing)
 app.use((_req, res) => {
   res.set('X-Robots-Tag', 'noindex, nofollow');
   res.status(404).type('html').send(
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found – Anup Kumar BK</title><link rel="stylesheet" href="/assets/portfolio.css"></head><body><div class="wrap"><main><section class="head"><p class="eyebrow">404</p><h1>Page not found</h1><p>The page you requested does not exist.</p><div class="cta"><a class="key primary" href="/">Back to home</a><a class="key" href="/projects.html">Projects</a></div></section></main></div></body></html>'
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found – Anup Kumar BK</title><link rel="stylesheet" href="/assets/portfolio.css?v=20261226-1"></head><body><div class="wrap"><main><section class="head"><p class="eyebrow">404</p><h1>Page not found</h1><p>The page you requested does not exist.</p><div class="cta"><a class="key primary" href="/">Back to home</a><a class="key" href="/projects/">Projects</a></div></section></main></div></body></html>'
   );
 });
 

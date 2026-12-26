@@ -45,7 +45,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/portfolio.css?v=20261203-3">
+<link rel="stylesheet" href="/assets/portfolio.css?v=20261226-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +105,7 @@
         {"@type": "Question", "name": "What services does Avi offer?", "acceptedAnswer": {"@type": "Answer", "text": "Services include web development, WordPress websites, SEO with AI assistance, AI chatbot integration, and IT support for computer, software, and basic network issues."}},
         {"@type": "Question", "name": "What IT and web skills are listed on the portfolio?", "acceptedAnswer": {"@type": "Answer", "text": "The portfolio lists web design, WordPress, SEO, AI integration, AI chatbots, MongoDB, network troubleshooting, technical support, operating system installation, IT systems maintenance, and user support and training."}},
         {"@type": "Question", "name": "Where has Avi worked?", "acceptedAnswer": {"@type": "Answer", "text": "His listed experience includes a current IT Technician role at CW ENERJİ in Türkiye, a previous IT Engineer role at Neton IT Solution, and an IT Technician role at National Computers."}},
-        {"@type": "Question", "name": "What projects can I explore?", "acceptedAnswer": {"@type": "Answer", "text": "You can explore my personal portfolio and my online CV Maker tool (cv.anupbk.com.np), built to design clean resumes with ease."}},
+        {"@type": "Question", "name": "What projects can I explore?", "acceptedAnswer": {"@type": "Answer", "text": "You can explore my personal portfolio, my online CV Maker tool (cv.anupbk.com.np) for designing clean resumes with ease, and AROHA OS (arohaos.app), an all-in-one habit tracker, time-blocking planner, and focus timer."}},
         {"@type": "Question", "name": "How can I contact Avi?", "acceptedAnswer": {"@type": "Answer", "text": "Use the contact section to email or WhatsApp, visit the website, or open the LinkedIn profile."}}
       ]
     }
@@ -306,9 +306,10 @@
       </details>
       <details class="faq-item">
         <summary>What projects can I explore?</summary>
-        <p>You can explore my personal portfolio and my online CV Maker tool (<a href="https://cv.anupbk.com.np" target="_blank" rel="noopener" class="faq-more">cv.anupbk.com.np</a>), built to design clean resumes with ease.</p>
+        <p>You can explore my personal portfolio, my online CV Maker tool (<a href="https://cv.anupbk.com.np" target="_blank" rel="noopener" class="faq-more">cv.anupbk.com.np</a>) for designing clean resumes with ease, and AROHA OS (<a href="https://arohaos.app/" target="_blank" rel="noopener" class="faq-more">arohaos.app</a>), an all-in-one habit tracker, time-blocking planner, and focus timer.</p>
         <a class="faq-more" href="/projects/">View projects</a>
         <a class="faq-more" href="https://cv.anupbk.com.np" target="_blank" rel="noopener">Launch CV Maker ↗</a>
+        <a class="faq-more" href="https://arohaos.app/" target="_blank" rel="noopener">Launch AROHA OS ↗</a>
       </details>
       <details class="faq-item">
         <summary>How can I contact Avi?</summary>
@@ -324,50 +325,135 @@
       <h2 id="ct-h">Send a message</h2>
       <p>Email is best for work enquiries. WhatsApp is fine for quick questions.</p>
     </div>
-    <div class="plates">
-      <div class="plate-row">
-        <span class="lbl">Email</span>
-        <span class="val" id="vEmail">anupbk.official@outlook.com</span>
-        <span class="acts">
-          <button class="key small" type="button" data-copy="vEmail">Copy</button>
-          <a class="key small primary" href="mailto:anupbk.official@outlook.com">Write</a>
-        </span>
+    <div class="contact-layout">
+      <div class="plates">
+        <div class="plate-row">
+          <span class="lbl">Email</span>
+          <span class="val" id="vEmail">anupbk.official@outlook.com</span>
+          <span class="acts">
+            <button class="key small" type="button" data-copy="vEmail">Copy</button>
+            <a class="key small primary" href="mailto:anupbk.official@outlook.com">Write</a>
+          </span>
+        </div>
+        <div class="plate-row">
+          <span class="lbl">Phone / WhatsApp</span>
+          <span class="val" id="vPhone">+977 9811533447</span>
+          <span class="acts">
+            <button class="key small" type="button" data-copy="vPhone" data-raw="+9779811533447">Copy</button>
+            <a class="key small primary" href="https://wa.me/9779811533447" target="_blank" rel="noopener">WhatsApp</a>
+          </span>
+        </div>
+        <div class="plate-row">
+          <span class="lbl">Website</span>
+          <span class="val" id="vWeb">anupbk.com.np</span>
+          <span class="acts">
+            <button class="key small" type="button" data-copy="vWeb" data-raw="https://anupbk.com.np">Copy</button>
+            <a class="key small primary" href="https://anupbk.com.np" target="_blank" rel="noopener">Open</a>
+          </span>
+        </div>
+        <div class="plate-row">
+          <span class="lbl">LinkedIn</span>
+          <span class="val" id="vIn">linkedin.com/in/anup-kumar-bk</span>
+          <span class="acts">
+            <button class="key small" type="button" data-copy="vIn" data-raw="https://www.linkedin.com/in/anup-kumar-bk">Copy</button>
+            <a class="key small primary" href="https://www.linkedin.com/in/anup-kumar-bk" target="_blank" rel="noopener">Open</a>
+          </span>
+        </div>
       </div>
-      <div class="plate-row">
-        <span class="lbl">Phone / WhatsApp</span>
-        <span class="val" id="vPhone">+977 9811533447</span>
-        <span class="acts">
-          <button class="key small" type="button" data-copy="vPhone" data-raw="+9779811533447">Copy</button>
-          <a class="key small primary" href="https://wa.me/9779811533447" target="_blank" rel="noopener">WhatsApp</a>
-        </span>
-      </div>
-      <div class="plate-row">
-        <span class="lbl">Website</span>
-        <span class="val" id="vWeb">anupbk.com.np</span>
-        <span class="acts">
-          <button class="key small" type="button" data-copy="vWeb" data-raw="https://anupbk.com.np">Copy</button>
-          <a class="key small primary" href="https://anupbk.com.np" target="_blank" rel="noopener">Open</a>
-        </span>
-      </div>
-      <div class="plate-row">
-        <span class="lbl">LinkedIn</span>
-        <span class="val" id="vIn">linkedin.com/in/anup-kumar-bk</span>
-        <span class="acts">
-          <button class="key small" type="button" data-copy="vIn" data-raw="https://www.linkedin.com/in/anup-kumar-bk">Copy</button>
-          <a class="key small primary" href="https://www.linkedin.com/in/anup-kumar-bk" target="_blank" rel="noopener">Open</a>
-        </span>
+
+      <div class="contact-card">
+        <div class="contact-card-head">
+          <h3>Quick message</h3>
+          <p>Fill out the details below to open a pre-filled WhatsApp chat or email.</p>
+        </div>
+        <form class="cf-form" id="contactForm" novalidate>
+          <div class="cf-row">
+            <div class="cf-field">
+              <label class="cf-label" for="cfName">Name <span class="cf-req" aria-hidden="true">*</span></label>
+              <input class="cf-input" id="cfName" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" required>
+              <span class="cf-error" id="cfNameErr" role="alert"></span>
+            </div>
+            <div class="cf-field">
+              <label class="cf-label" for="cfEmail">Email <span class="cf-opt">(optional)</span></label>
+              <input class="cf-input" id="cfEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="120">
+            </div>
+          </div>
+          <div class="cf-field">
+            <span class="cf-label" id="cfTopicLbl">Topic</span>
+            <div class="cf-chips" role="group" aria-labelledby="cfTopicLbl">
+              <button class="cf-chip" type="button" data-topic="Web development" aria-pressed="true">Web development</button>
+              <button class="cf-chip" type="button" data-topic="WordPress" aria-pressed="false">WordPress</button>
+              <button class="cf-chip" type="button" data-topic="AI chatbot" aria-pressed="false">AI chatbot</button>
+              <button class="cf-chip" type="button" data-topic="SEO" aria-pressed="false">SEO</button>
+              <button class="cf-chip" type="button" data-topic="IT support" aria-pressed="false">IT support</button>
+              <button class="cf-chip" type="button" data-topic="Other" aria-pressed="false">Other</button>
+            </div>
+          </div>
+          <div class="cf-field">
+            <div class="cf-label-row">
+              <label class="cf-label" for="cfMessage">Message <span class="cf-req" aria-hidden="true">*</span></label>
+              <span class="cf-counter" id="cfCount">0 / 1000</span>
+            </div>
+            <textarea class="cf-textarea" id="cfMessage" name="message" rows="4" placeholder="Tell me briefly about your project or question..." maxlength="1000" required></textarea>
+            <span class="cf-error" id="cfMsgErr" role="alert"></span>
+          </div>
+          <div class="cf-actions">
+            <a class="key small primary cf-wa" id="cfWhatsApp" href="https://wa.me/9779811533447" target="_blank" rel="noopener">Continue on WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="key small" id="cfEmailBtn" href="mailto:anupbk.official@outlook.com">Send via Email</a>
+            <button class="key small" id="cfCopyBtn" type="button">Copy message</button>
+          </div>
+          <p class="cf-note">Nothing is stored on this server — opens directly in WhatsApp or your mail app.</p>
+        </form>
       </div>
     </div>
   </section>
   </main>
 
-  <footer>
-    <span>Anup Kumar Bk.</span>
-    <span>From Lumbini Province, Nepal · working in Türkiye</span>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Avi, home">
+          <span class="tile" aria-hidden="true">A</span>
+          <span>Avi</span>
+        </a>
+        <p class="footer-tagline">IT Engineer, Web Developer, SEO &amp; AI Integration.</p>
+        <p class="footer-loc">From Lumbini Province, Nepal · working in Türkiye</p>
+      </div>
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/skills/">Skills</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Projects">
+        <h3 class="footer-heading">Projects</h3>
+        <ul class="footer-links">
+          <li><a href="https://cv.anupbk.com.np" target="_blank" rel="noopener">CV Maker <span class="ext" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://arohaos.app/" target="_blank" rel="noopener">AROHA OS <span class="ext" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col footer-col-connect" aria-label="Contact links">
+        <h3 class="footer-heading">Connect</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:anupbk.official@outlook.com">Email</a></li>
+          <li><a href="https://wa.me/9779811533447" target="_blank" rel="noopener">WhatsApp <span class="ext" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/anup-kumar-bk" target="_blank" rel="noopener">LinkedIn <span class="ext" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Anup Kumar BK</span>
+      <a class="key small footer-top-btn" href="#">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/assets/portfolio.js?v=20261203-2" defer></script>
+<script src="/assets/portfolio.js?v=20261226-2" defer></script>
 </body>
 </html>
