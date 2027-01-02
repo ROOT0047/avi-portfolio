@@ -1,18 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Avi">
   <defs>
-    <linearGradient id="capGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4A5CFF"/>
-      <stop offset="55%" stop-color="#3447F5"/>
-      <stop offset="100%" stop-color="#2738DA"/>
+    <linearGradient id="ribTop" gradientUnits="userSpaceOnUse" x1="32" y1="12.6" x2="32" y2="51.6">
+      <stop offset="0%" stop-color="#8C97FF"/>
+      <stop offset="52%" stop-color="#6B7BFF"/>
+      <stop offset="100%" stop-color="#3C50FA"/>
     </linearGradient>
-    <linearGradient id="lipGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1D2BB0"/>
-      <stop offset="100%" stop-color="#141F87"/>
+    <linearGradient id="ribInner" gradientUnits="userSpaceOnUse" x1="32" y1="12.6" x2="32" y2="51.6">
+      <stop offset="0%" stop-color="#8C97FF"/>
+      <stop offset="48%" stop-color="#4A5CFF"/>
+      <stop offset="100%" stop-color="#2538E6"/>
+    </linearGradient>
+    <linearGradient id="ribBot" gradientUnits="userSpaceOnUse" x1="32" y1="12.6" x2="32" y2="51.6">
+      <stop offset="0%" stop-color="#8C97FF"/>
+      <stop offset="48%" stop-color="#4A5CFF"/>
+      <stop offset="100%" stop-color="#2538E6"/>
+    </linearGradient>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171C2E"/>
+      <stop offset="100%" stop-color="#0E111E"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="8" width="60" height="54" rx="15" fill="url(#lipGrad)"/>
-  <rect x="2" y="2" width="60" height="53" rx="15" fill="url(#capGrad)"/>
-  <rect x="2.75" y="2.75" width="58.5" height="51.5" rx="14.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.25"/>
-  <path fill="#141F87" fill-opacity="0.34" fill-rule="evenodd" transform="translate(0 1.3)" d="M44.7 42.3L30.9 12L29.6 12L19.2 39.4C17.4 43.9 15.4 45.5 13.7 45.5L13.7 46L24.9 46L24.9 45.5C19.1 45.5 18.3 44.3 19.7 40.3L21.9 34.2L33.9 34.2C35.2 36.8 36.3 39.4 37.4 42.2C38.3 45 37 45.5 33.6 45.5L33.6 46L50.3 46L50.3 45.5C48.2 45.5 46.2 45.1 44.7 42.3ZM33.4 33L22.4 33C27.6 19.2 29.4 24.2 31.4 28.6L33.4 33Z"/>
-  <path fill="#FFFFFF" fill-rule="evenodd" d="M44.7 42.3L30.9 12L29.6 12L19.2 39.4C17.4 43.9 15.4 45.5 13.7 45.5L13.7 46L24.9 46L24.9 45.5C19.1 45.5 18.3 44.3 19.7 40.3L21.9 34.2L33.9 34.2C35.2 36.8 36.3 39.4 37.4 42.2C38.3 45 37 45.5 33.6 45.5L33.6 46L50.3 46L50.3 45.5C48.2 45.5 46.2 45.1 44.7 42.3ZM33.4 33L22.4 33C27.6 19.2 29.4 24.2 31.4 28.6L33.4 33Z"/>
+  <rect width="64" height="64" rx="15" fill="url(#tileBg)"/>
+  <g>
+    <path fill="#F4F6FC" d="M20.31 38.02L23.14 38.02L21.29 41.45L18.45 41.45Z"/>
+    <path fill="#F4F6FC" d="M27.77 38.02L40.19 38.02L36.55 41.45L25.91 41.45Z"/>
+    <path fill="#CFD6E8" d="M27.77 38.02L29.71 38.02L27.85 41.45L25.91 41.45Z"/>
+    <path fill="url(#ribBot)" d="M16.73 36.08L21.36 36.08L15.1 47.64L17.93 47.64L22.56 47.64L20.42 51.6L8.33 51.6Z"/>
+    <path fill="url(#ribBot)" d="M46.78 35.19L55.67 51.6L43.58 51.6L41.44 47.64L48.9 47.64L43.72 38.07Z"/>
+    <path fill="url(#ribInner)" d="M32 21.67L46.07 47.64L41.44 47.64L32 30.21L22.56 47.64L17.93 47.64Z"/>
+    <path fill="#1E2DB8" fill-opacity="0.48" d="M37.57 40.49L40.63 37.61L41.34 38.91L38.28 41.8Z"/>
+    <path fill="url(#ribTop)" d="M29.02 13.4L34.98 13.4L45.57 32.95L36.55 41.45L34.97 38.02L40.74 32.57L32 16.43L22.49 33.99L17.87 33.99Z"/>
+  </g>
 </svg>
