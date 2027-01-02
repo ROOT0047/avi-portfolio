@@ -179,7 +179,7 @@
     var chips=$$('.cf-chip',form);
     var topic='Web development';
     var WA_NUMBER='9779811533447';
-    var EMAIL_TO='anupbk.official@outlook.com';
+    var EMAIL_TO='info@anupbk.com.np';
     var MAX_LEN=1000;
 
     function buildMessage(){
